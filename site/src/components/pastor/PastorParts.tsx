@@ -1,5 +1,5 @@
 // Peças de "Fale com o Pastor" usadas pelo site e pelo app: só apresentação, sem links internos.
-import { BookOpen, ChevronDown, HeartHandshake, House, MessagesSquare } from "lucide-react";
+import { BookOpen, ChevronDown, Church, HeartHandshake, House, MessagesSquare, Phone, Video } from "lucide-react";
 import type { PastorOption, PastorOptionSlug } from "@/lib/pastor";
 
 export const PASTOR_ICONS: Record<PastorOptionSlug, typeof BookOpen> = {
@@ -17,6 +17,28 @@ export function Facts({ items }: { items: string[] }) {
           {item}
         </li>
       ))}
+    </ul>
+  );
+}
+
+const MODE_ICONS = { gabinete: Church, meet: Video, ligacao: Phone };
+
+/** Três colunas também no celular: as formas de atendimento se comparam num olhar. */
+export function Modes({ modes }: { modes: NonNullable<PastorOption["modes"]> }) {
+  return (
+    <ul className="grid grid-cols-3 gap-2 sm:gap-3">
+      {modes.map((mode) => {
+        const Icon = MODE_ICONS[mode.type];
+        return (
+          <li key={mode.type} className="flex flex-col items-center rounded-lg border border-line bg-paper px-2 py-4 text-center">
+            <span className="flex size-12 items-center justify-center rounded-full bg-brand-strong text-paper">
+              <Icon aria-hidden className="size-6" />
+            </span>
+            <strong className="mt-3 text-[0.95rem] leading-tight text-ink">{mode.title}</strong>
+            <span className="mt-1 text-[0.8rem] leading-snug text-ink-muted">{mode.text}</span>
+          </li>
+        );
+      })}
     </ul>
   );
 }

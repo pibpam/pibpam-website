@@ -3,7 +3,7 @@ import React, { useContext } from "react";
 import { ExternalLink } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { getPastorOption, PASTOR_OPTIONS, PASTOR_PATH, PastorOption } from "@/lib/pastor";
-import { EnglishHelp, Facts, Steps, Verse } from "@/components/pastor/PastorParts";
+import { EnglishHelp, Facts, Modes, Steps, Verse } from "@/components/pastor/PastorParts";
 import Website from "../../layout/container/Website";
 import AppHeader from "../../components/AppHeader";
 import AppButton from "../../components/AppButton";
@@ -34,6 +34,13 @@ const PastorOptionPage: NextPage<IPastorOptionPage> = ({ option }) => {
               </div>
             )}
           </Reveal>
+
+          {option.modes && (
+            <Reveal index={1} className="mt-6">
+              <h3 className="mt-0 mb-3 text-lg font-extrabold">Escolha como conversar</h3>
+              <Modes modes={option.modes} />
+            </Reveal>
+          )}
 
           <Reveal index={1} className="mt-5 space-y-4 text-[1.05rem] leading-relaxed text-ink-muted">
             {option.paragraphs.map((paragraph) => <p key={paragraph} className="m-0">{paragraph}</p>)}

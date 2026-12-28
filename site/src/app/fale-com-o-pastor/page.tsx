@@ -4,7 +4,7 @@ import { PASTOR, PASTOR_OPTIONS, PASTOR_PATH } from "@/lib/pastor";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
-import { EnglishHelp, Facts, PASTOR_ICONS, Steps, Verse } from "@/components/pastor/PastorParts";
+import { EnglishHelp, Facts, Modes, PASTOR_ICONS, Steps, Verse } from "@/components/pastor/PastorParts";
 
 export const metadata = buildMetadata({ title: PASTOR.title, description: PASTOR.description, path: PASTOR_PATH });
 
@@ -55,6 +55,12 @@ export default function FaleComOPastorPage() {
               <div className="mt-6 space-y-4 text-lg leading-[1.75] text-ink-muted">
                 {option.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
+              {option.modes && (
+                <div className="mt-8">
+                  <h3 className="mb-3 text-xl font-extrabold tracking-tight">Escolha como conversar</h3>
+                  <Modes modes={option.modes} />
+                </div>
+              )}
               {option.topics?.map((topic) => (
                 <div key={topic.title} className="mt-8">
                   <h3 className="text-xl font-extrabold tracking-tight">{topic.title}</h3>

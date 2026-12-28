@@ -22,6 +22,8 @@ export interface PastorOption {
   verse: { text: string; reference: string };
   /** Informações rápidas, lidas antes de decidir. */
   facts?: string[];
+  /** Formas de atendimento, mostradas em destaque. */
+  modes?: { type: "gabinete" | "meet" | "ligacao"; title: string; text: string }[];
   topics?: { title: string; text: string }[];
   steps?: string[];
   cta: { label: string; url: string };
@@ -42,16 +44,17 @@ export const PASTOR_OPTIONS: PastorOption[] = [
       "Você não precisa carregar tudo sozinho. Se algo está pesando no coração, na família, no casamento ou na fé, quero ouvir você com calma e buscar, junto com você, a direção da Palavra de Deus.",
     ],
     verse: { text: "Levai as cargas uns dos outros e, assim, cumprireis a lei de Cristo.", reference: "Gálatas 6.2" },
-    facts: ["1 hora de conversa", "Gabinete, Google Meet ou ligação", "Marque com 48 h de antecedência"],
+    facts: ["1 hora de conversa", "Marque com 48 h de antecedência"],
     topics: [
       {
         title: "Conte o motivo",
         text: "Ao marcar, escreva em poucas palavras o assunto. Isso me ajuda a me preparar e a orar por você antes do nosso encontro. Os detalhes ficam para a conversa.",
       },
-      {
-        title: "Onde acontece",
-        text: "Pode ser no gabinete pastoral (Av. Presidente Vargas, 1840), pelo Google Meet ou por ligação.",
-      },
+    ],
+    modes: [
+      { type: "gabinete", title: "No gabinete", text: "Av. Presidente Vargas, 1840" },
+      { type: "meet", title: "Google Meet", text: "Por vídeo, de onde estiver" },
+      { type: "ligacao", title: "Ligação", text: "Uma conversa por telefone" },
     ],
     steps: [
       "Toque em “Ver horários livres”.",
