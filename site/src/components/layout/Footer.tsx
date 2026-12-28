@@ -116,6 +116,9 @@ export async function Footer() {
               </li>
             ))}
             <li>
+              <Link href="/fale-com-o-pastor" className="hover:text-ink-inverse">Fale com o Pastor</Link>
+            </li>
+            <li>
               <Link href="/#contribua" className="hover:text-ink-inverse">Contribua</Link>
             </li>
             <li>

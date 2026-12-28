@@ -10,6 +10,7 @@ import { SeriesRail } from "@/sections/home/SeriesRail";
 import { ReadingPlan } from "@/sections/home/ReadingPlan";
 import { AgendaPreview } from "@/sections/home/AgendaPreview";
 import { AboutTeaser } from "@/sections/home/AboutTeaser";
+import { PastorCTA } from "@/sections/home/PastorCTA";
 import { VisitCTA } from "@/sections/home/VisitCTA";
 import { Give } from "@/sections/home/Give";
 
@@ -38,6 +39,7 @@ export default async function HomePage() {
       <SeriesRail series={series.data} />
       <AgendaPreview items={agenda} />
       <AboutTeaser excerpt={firstParagraph && truncate(firstParagraph, 320)} />
+      <PastorCTA />
       <VisitCTA info={info} />
       <Give />
     </>

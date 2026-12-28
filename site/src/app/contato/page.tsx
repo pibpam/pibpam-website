@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { getChurchInfo } from "@/lib/api";
@@ -72,6 +73,10 @@ export default async function ContatoPage() {
                 <a href={mapsUrl(address)} target="_blank" rel="noopener noreferrer" className={link}>{address}</a>
               </Channel>
             </ul>
+            <p className="mt-6 leading-relaxed text-ink-muted">
+              Para aconselhamento, visita, discipulado ou oração,{" "}
+              <Link href="/fale-com-o-pastor" className="font-semibold text-brand-strong underline">fale com o pastor</Link>.
+            </p>
             <SocialLinks info={info} className="mt-8" />
           </aside>
         </div>

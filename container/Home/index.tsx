@@ -3,6 +3,7 @@ import {
   PiBookOpenText,
   PiCake,
   PiCalendarBlank,
+  PiChatsCircle,
   PiChurch,
   PiFilmSlate,
   PiHandHeart,
@@ -171,6 +172,17 @@ const Home: FC<IHomeProps> = ({
                 icon={<PiMusicNotes />}
                 title="Hinários"
                 onClick={() => goTo("/lyrics")}
+              />
+            </S.Cell>
+
+            <S.Cell $cols={4} $delay={delay()}>
+              <ShortcutCard
+                size="wide"
+                tone="tint"
+                icon={<PiChatsCircle />}
+                title="Fale com o Pastor"
+                description="Atendimento, oração, visita e discipulado"
+                onClick={() => goTo("/fale-com-o-pastor")}
               />
             </S.Cell>
 
