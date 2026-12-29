@@ -1,6 +1,9 @@
 import { ArrowDown, ExternalLink } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { PASTOR, PASTOR_OPTIONS, PASTOR_PATH } from "@/lib/pastor";
+import { cacheLife } from "next/cache";
+import { getChurchInfo } from "@/lib/api";
+import { getPastorOptions } from "@/lib/church-links";
+import { PASTOR, PASTOR_PATH } from "@/lib/pastor";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
@@ -8,13 +11,18 @@ import { EnglishHelp, Facts, Modes, PASTOR_ICONS, Steps, Verse } from "@/compone
 
 export const metadata = buildMetadata({ title: PASTOR.title, description: PASTOR.description, path: PASTOR_PATH });
 
-export default function FaleComOPastorPage() {
+export default async function FaleComOPastorPage() {
+  "use cache";
+  cacheLife("hours");
+
+  const options = getPastorOptions(await getChurchInfo());
+
   return (
     <>
       <PageHeader title={PASTOR.title} description={PASTOR.description} breadcrumbs={[{ name: PASTOR.title, path: PASTOR_PATH }]}>
         <nav aria-label={PASTOR.question} className="mt-10">
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {PASTOR_OPTIONS.map((option) => {
+            {options.map((option) => {
               const Icon = PASTOR_ICONS[option.slug];
               return (
                 <li key={option.slug}>
@@ -38,7 +46,7 @@ export default function FaleComOPastorPage() {
         </nav>
       </PageHeader>
 
-      {PASTOR_OPTIONS.map((option, index) => (
+      {options.map((option, index) => (
         <Section
           key={option.slug}
           id={option.slug}

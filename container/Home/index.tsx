@@ -14,6 +14,7 @@ import Website from "../../layout/container/Website";
 import AppHeader from "../../components/AppHeader";
 import ShortcutCard from "../../components/ShortcutCard";
 import GiveSheet from "../../components/GiveSheet";
+import type { ChurchPix } from "@/lib/church-links";
 import usePostMessage from "../../hooks/usePostMessage";
 import { useAppNavigation } from "../../hooks/useAppNavigation";
 import { LivesContext } from "../../contexts/lives";
@@ -39,6 +40,8 @@ export interface IHomeProps {
   nextEvent?: IScheduleDate | null;
   // Aniversariantes do mês; o filtro do dia é feito no cliente.
   birthdaysMonth: IMemberBasic[];
+  readingPlanSlug: string;
+  pix: ChurchPix;
 }
 
 const Home: FC<IHomeProps> = ({
@@ -46,6 +49,8 @@ const Home: FC<IHomeProps> = ({
   readingPlan,
   nextEvent,
   birthdaysMonth,
+  readingPlanSlug,
+  pix,
 }) => {
   const { goTo: goToHook } = useAppNavigation();
   const { openLink } = usePostMessage();
@@ -116,7 +121,7 @@ const Home: FC<IHomeProps> = ({
               <S.Cell $cols={2} $rows={2} $delay={delay()}>
                 <ReadingCard
                   readingPlan={readingPlan}
-                  onClick={() => openLink(readingPlanDayUrl(readingPlan.day.id))}
+                  onClick={() => openLink(readingPlanDayUrl(readingPlanSlug, readingPlan.day.id))}
                 />
               </S.Cell>
             )}
@@ -216,7 +221,11 @@ const Home: FC<IHomeProps> = ({
             </S.Cell>
           </S.Grid>
         </S.Container>
-        <GiveSheet open={giveOpen} onClose={() => setGiveOpen(false)} />
+        <GiveSheet
+          pix={pix}
+          open={giveOpen}
+          onClose={() => setGiveOpen(false)}
+        />
       </>
     </Website>
   );

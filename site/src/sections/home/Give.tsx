@@ -2,10 +2,10 @@ import { Info, Mail, QrCode } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { PixQrCode } from "@/components/give/PixQrCode";
-import { PIX } from "@/lib/site";
+import type { ChurchPix } from "@/lib/church-links";
 
 /** Formas de contribuir: envelope no culto ou Pix. */
-export function Give() {
+export function Give({ pix }: { pix: ChurchPix }) {
   return (
     <Section id="contribua" labelledBy="contribua-title" className="scroll-mt-18">
       <div className="grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-20">
@@ -34,17 +34,17 @@ export function Give() {
               </h3>
               <dl className="mt-2 space-y-1 text-ink-muted">
                 <div>
-                  <dt className="inline">Chave ({PIX.keyLabel.toLowerCase()}): </dt>
-                  <dd className="inline text-lg font-bold text-ink tabular-nums">{PIX.key}</dd>
+                  <dt className="inline">Chave ({pix.keyLabel.toLowerCase()}): </dt>
+                  <dd className="inline text-lg font-bold text-ink tabular-nums">{pix.key}</dd>
                 </div>
                 <div>
                   <dt className="inline">Favorecido: </dt>
-                  <dd className="inline">{PIX.recipient}</dd>
+                  <dd className="inline">{pix.recipient}</dd>
                 </div>
               </dl>
               <div className="mt-4 flex flex-wrap gap-2">
-                <CopyButton value={PIX.keyValue} label="Copiar chave" copiedLabel="Chave copiada" />
-                <CopyButton value={PIX.copyPaste} label="Pix copia e cola" copiedLabel="Código copiado" />
+                <CopyButton value={pix.keyValue} label="Copiar chave" copiedLabel="Chave copiada" />
+                <CopyButton value={pix.copyPaste} label="Pix copia e cola" copiedLabel="Código copiado" />
               </div>
             </div>
           </div>
@@ -60,7 +60,7 @@ export function Give() {
 
         {/* No celular não dá para escanear a própria tela: lá ficam só os botões de copiar. */}
         <figure className="hidden self-start rounded-lg bg-mist p-6 text-center md:block">
-          <PixQrCode payload={PIX.copyPaste} className="mx-auto aspect-square w-full max-w-64 rounded-sm bg-paper p-3" />
+          <PixQrCode payload={pix.copyPaste} className="mx-auto aspect-square w-full max-w-64 rounded-sm bg-paper p-3" />
           <figcaption className="mt-4 text-sm text-ink-muted">
             Aponte a câmera do app do seu banco para pagar com Pix.
           </figcaption>

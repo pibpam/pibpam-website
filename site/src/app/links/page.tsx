@@ -5,8 +5,9 @@ import { ChevronRight, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { FaApple, FaGooglePlay, FaInstagram, FaWhatsapp, FaYoutube } from "react-icons/fa6";
 import type { ReactNode } from "react";
 import { getChurchInfo } from "@/lib/api";
+import { getChurchLinks } from "@/lib/church-links";
 import { buildMetadata } from "@/lib/seo";
-import { APP_LINKS, CHURCH_LEGAL_NAME, FALLBACK_CONTACT, SITE_NAME } from "@/lib/site";
+import { CHURCH_LEGAL_NAME, FALLBACK_CONTACT, SITE_NAME } from "@/lib/site";
 import { PASTOR, PASTOR_OPTIONS, PASTOR_PATH } from "@/lib/pastor";
 import { formatPhone, mapsUrl, toE164, whatsappUrl } from "@/lib/format";
 import { ServiceTimes } from "@/components/agenda/ServiceTimes";
@@ -64,6 +65,7 @@ export default async function LinksPage() {
   cacheLife("hours");
 
   const info = await getChurchInfo();
+  const links = getChurchLinks(info);
   const address = info?.address?.trim() ?? FALLBACK_CONTACT.address;
   const phone = info?.phoneNumber ?? FALLBACK_CONTACT.phoneNumber;
   const email = info?.email ?? FALLBACK_CONTACT.email;
@@ -143,8 +145,8 @@ export default async function LinksPage() {
         </Group>
 
         <Group id="app" title="Baixe o app" delay={860}>
-          <LinkRow href={APP_LINKS.ios} icon={<FaApple aria-hidden className="size-5" />} label="iPhone" detail="Baixar na App Store" />
-          <LinkRow href={APP_LINKS.android} icon={<FaGooglePlay aria-hidden className="size-5" />} label="Android" detail="Baixar no Google Play" />
+          <LinkRow href={links.ios} icon={<FaApple aria-hidden className="size-5" />} label="iPhone" detail="Baixar na App Store" />
+          <LinkRow href={links.android} icon={<FaGooglePlay aria-hidden className="size-5" />} label="Android" detail="Baixar no Google Play" />
         </Group>
 
         <ScrollReveal className="mt-10">

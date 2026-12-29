@@ -126,4 +126,3 @@ export const PASTOR_OPTIONS: PastorOption[] = [
   },
 ];
 
-export const getPastorOption = (slug: string) => PASTOR_OPTIONS.find((option) => option.slug === slug);

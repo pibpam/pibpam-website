@@ -3,6 +3,7 @@ import { IContent, IGetAllContentsResponse } from "../interfaces/Contens";
 import { ITeam } from "../interfaces/Team";
 import { IScheduleDate } from "../interfaces/Schedule";
 import { IChurchSchedule } from "../interfaces/Church";
+import type { IChurchInfo } from "@/types";
 import { IGetAllSeries } from "../interfaces/Series";
 import { ILyric } from "../interfaces/Lyric";
 import { IMemberBasic } from "../interfaces/Member";
@@ -26,6 +27,13 @@ export class Api {
     this.client = axios.create({
       baseURL: process.env.API,
     });
+  }
+
+  async getChurchInfo() {
+    const { data } = await this.client.get<IChurchInfo | null>(
+      "v1/churchs/info"
+    );
+    return data;
   }
 
   async getChurchSchedule() {

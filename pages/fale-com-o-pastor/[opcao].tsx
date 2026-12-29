@@ -2,7 +2,9 @@ import type { GetStaticPaths, GetStaticProps, NextPage } from "next";
 import React, { useContext } from "react";
 import { ExternalLink } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { getPastorOption, PASTOR_OPTIONS, PASTOR_PATH, PastorOption } from "@/lib/pastor";
+import { PASTOR_OPTIONS, PASTOR_PATH, PastorOption } from "@/lib/pastor";
+import { getPastorOptions } from "@/lib/church-links";
+import { Api } from "../../services/api";
 import { EnglishHelp, Facts, Modes, Steps, Verse } from "@/components/pastor/PastorParts";
 import Website from "../../layout/container/Website";
 import AppHeader from "../../components/AppHeader";
@@ -91,7 +93,9 @@ export const getStaticPaths: GetStaticPaths = async () => ({
 });
 
 export const getStaticProps: GetStaticProps<IPastorOptionPage> = async ({ params }) => {
-  const option = getPastorOption(String(params?.opcao));
+  // Os links dos botões são cadastrados no admin.
+  const info = await new Api().getChurchInfo().catch(() => null);
+  const option = getPastorOptions(info).find(({ slug }) => slug === params?.opcao);
   if (!option) return { notFound: true, revalidate: CONTENT_REVALIDATE };
   // `JSON` descarta campos `undefined`, que o Next não serializa.
   return { props: { option: JSON.parse(JSON.stringify(option)) }, revalidate: CONTENT_REVALIDATE };

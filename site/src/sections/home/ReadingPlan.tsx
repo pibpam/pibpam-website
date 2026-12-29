@@ -2,7 +2,6 @@ import { ArrowUpRight, BookOpen, Headphones, MessageSquareText, PlayCircle } fro
 import type { IReadingPlanDay } from "@/types";
 import { Section } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
-import { READING_PLAN } from "@/lib/site";
 
 const ITEM_ICONS: Record<string, typeof BookOpen> = {
   bible_reading: BookOpen,
@@ -16,7 +15,7 @@ const dayDate = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", day: "numeri
 const formatDay = (date: string) => dayDate.format(new Date(`${date}T12:00:00Z`));
 
 /** Convite para o plano de leitura, com a leitura mais recente quando o serviço responde. */
-export function ReadingPlan({ reading }: { reading: IReadingPlanDay | null }) {
+export function ReadingPlan({ reading, planUrl }: { reading: IReadingPlanDay | null; planUrl: string }) {
   return (
     <Section id="plano-de-leitura" tone="pine" labelledBy="reading-title" className="scroll-mt-18">
       <div className={`grid gap-10 lg:gap-16 ${reading ? "lg:grid-cols-[1fr_26rem] lg:items-center" : ""}`}>
@@ -35,7 +34,7 @@ export function ReadingPlan({ reading }: { reading: IReadingPlanDay | null }) {
               </ButtonLink>
             )}
             <ButtonLink
-              href={reading?.plan.url ?? READING_PLAN.url}
+              href={reading?.plan.url ?? planUrl}
               variant={reading ? "outline-inverse" : "accent"}
               size="lg"
               icon={<ArrowUpRight aria-hidden className="size-4" />}

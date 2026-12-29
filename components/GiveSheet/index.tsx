@@ -7,7 +7,7 @@ import {
   FiX,
 } from "react-icons/fi";
 import { PiQrCode } from "react-icons/pi";
-import { PIX } from "@/lib/site";
+import type { ChurchPix } from "@/lib/church-links";
 import Modal from "../Modal";
 import {
   Actions,
@@ -21,6 +21,7 @@ import {
 } from "./styles";
 
 interface IGiveSheet {
+  pix: ChurchPix;
   open: boolean;
   onClose: () => void;
 }
@@ -51,7 +52,7 @@ const copyToClipboard = (text: string) => {
 };
 
 /** Formas de contribuir (mesmo conteúdo da seção "Contribua" do site): envelope no culto ou Pix. */
-const GiveSheet: React.FC<IGiveSheet> = ({ open, onClose }) => {
+const GiveSheet: React.FC<IGiveSheet> = ({ pix, open, onClose }) => {
   const [copied, setCopied] = useState<CopyTarget | null>(null);
 
   useEffect(() => {
@@ -100,19 +101,19 @@ const GiveSheet: React.FC<IGiveSheet> = ({ open, onClose }) => {
           </h3>
           <Details>
             <div>
-              <dt>Chave ({PIX.keyLabel.toLowerCase()})</dt>
-              <dd data-key>{PIX.key}</dd>
+              <dt>Chave ({pix.keyLabel.toLowerCase()})</dt>
+              <dd data-key>{pix.key}</dd>
             </div>
             <div>
               <dt>Favorecido</dt>
-              <dd>{PIX.recipient}</dd>
+              <dd>{pix.recipient}</dd>
             </div>
           </Details>
           <Actions>
             <CopyButton
               type="button"
               $copied={copied === "key"}
-              onClick={() => copy("key", PIX.keyValue)}
+              onClick={() => copy("key", pix.keyValue)}
             >
               {copied === "key" ? (
                 <>
@@ -127,7 +128,7 @@ const GiveSheet: React.FC<IGiveSheet> = ({ open, onClose }) => {
             <CopyButton
               type="button"
               $copied={copied === "code"}
-              onClick={() => copy("code", PIX.copyPaste)}
+              onClick={() => copy("code", pix.copyPaste)}
             >
               {copied === "code" ? (
                 <>

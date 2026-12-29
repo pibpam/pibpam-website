@@ -29,6 +29,22 @@ export interface IChurchInfo {
   history?: string;
   shepherdText?: string;
   church_schedules: IChurchSchedule[];
+  appAndroidUrl?: string | null;
+  appIosUrl?: string | null;
+  eventsUrl?: string | null;
+  readingPlanSlug?: string | null;
+  pastorScheduleUrl?: string | null;
+  pastorDiscipleshipFormUrl?: string | null;
+  pastorVisitFormUrl?: string | null;
+  pastorPrayerFormUrl?: string | null;
+  donationPix?: IDonationPix | null;
+}
+
+export interface IDonationPix {
+  keyType: "phone" | "cnpj" | "cpf" | "email" | "random";
+  key: string;
+  recipient: string;
+  copyPaste: string;
 }
 
 export interface IAuthor {

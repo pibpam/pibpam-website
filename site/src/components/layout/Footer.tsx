@@ -5,7 +5,8 @@ import { Clock, LayoutDashboard, Mail, MapPin, Phone, Smartphone } from "lucide-
 import { FaWhatsapp } from "react-icons/fa6";
 import type { ReactNode } from "react";
 import { getChurchInfo } from "@/lib/api";
-import { ADMIN_URL, APP_LINKS, CHURCH_CNPJ, CHURCH_LEGAL_NAME, EVENTS_URL, FALLBACK_CONTACT, NAV_LINKS } from "@/lib/site";
+import { getChurchLinks } from "@/lib/church-links";
+import { ADMIN_URL, APP_LINKS, CHURCH_CNPJ, CHURCH_LEGAL_NAME, FALLBACK_CONTACT, NAV_LINKS } from "@/lib/site";
 import { formatPhone, mapsUrl, toE164, whatsappUrl } from "@/lib/format";
 import { Container } from "@/components/ui/Container";
 import { SocialLinks } from "@/components/ui/SocialLinks";
@@ -39,6 +40,7 @@ export async function Footer() {
   cacheLife("hours");
 
   const info = await getChurchInfo();
+  const links = getChurchLinks(info);
   const address = info?.address?.trim() ?? FALLBACK_CONTACT.address;
   const phone = info?.phoneNumber ?? FALLBACK_CONTACT.phoneNumber;
   const email = info?.email ?? FALLBACK_CONTACT.email;
@@ -122,13 +124,13 @@ export async function Footer() {
               <Link href="/#contribua" className="hover:text-ink-inverse">Contribua</Link>
             </li>
             <li>
-              <a href={EVENTS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-ink-inverse">Inscrições em eventos</a>
+              <a href={links.events} target="_blank" rel="noopener noreferrer" className="hover:text-ink-inverse">Inscrições em eventos</a>
             </li>
           </ul>
           <h2 className="mt-8 font-bold">Baixe o app</h2>
           <div className="mt-3 flex gap-3 text-sm font-semibold">
-            <a href={APP_LINKS.ios} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line-inverse px-4 py-2 hover:border-ink-inverse">iPhone</a>
-            <a href={APP_LINKS.android} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line-inverse px-4 py-2 hover:border-ink-inverse">Android</a>
+            <a href={links.ios} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line-inverse px-4 py-2 hover:border-ink-inverse">iPhone</a>
+            <a href={links.android} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line-inverse px-4 py-2 hover:border-ink-inverse">Android</a>
           </div>
           <ul className="mt-5 space-y-2 text-ink-inverse-muted">
             <li>
