@@ -37,6 +37,8 @@ export interface IChurchInfo {
   pastorDiscipleshipFormUrl?: string | null;
   pastorVisitFormUrl?: string | null;
   pastorPrayerFormUrl?: string | null;
+  footerText?: string | null;
+  cnpj?: string | null;
   donationPix?: IDonationPix | null;
 }
 

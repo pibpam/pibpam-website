@@ -6,7 +6,7 @@ import { FaWhatsapp } from "react-icons/fa6";
 import type { ReactNode } from "react";
 import { getChurchInfo } from "@/lib/api";
 import { getChurchLinks } from "@/lib/church-links";
-import { ADMIN_URL, APP_LINKS, CHURCH_CNPJ, CHURCH_LEGAL_NAME, FALLBACK_CONTACT, NAV_LINKS } from "@/lib/site";
+import { ADMIN_URL, APP_LINKS, CHURCH_CNPJ, CHURCH_LEGAL_NAME, FALLBACK_CONTACT, FOOTER_TEXT, NAV_LINKS } from "@/lib/site";
 import { formatPhone, mapsUrl, toE164, whatsappUrl } from "@/lib/format";
 import { Container } from "@/components/ui/Container";
 import { SocialLinks } from "@/components/ui/SocialLinks";
@@ -41,6 +41,9 @@ export async function Footer() {
 
   const info = await getChurchInfo();
   const links = getChurchLinks(info);
+  const name = info?.name?.trim() || CHURCH_LEGAL_NAME;
+  const about = info?.footerText || FOOTER_TEXT;
+  const cnpj = info?.cnpj || CHURCH_CNPJ;
   const address = info?.address?.trim() ?? FALLBACK_CONTACT.address;
   const phone = info?.phoneNumber ?? FALLBACK_CONTACT.phoneNumber;
   const email = info?.email ?? FALLBACK_CONTACT.email;
@@ -50,7 +53,7 @@ export async function Footer() {
       <Container className="grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:py-20">
         <div className="max-w-xs">
           <Image src="/pibpam-logo.svg" alt="PIB Pará de Minas" width={170} height={44} />
-          <p className="mt-5 leading-relaxed text-ink-inverse-muted">{CHURCH_LEGAL_NAME}. Uma igreja batista que abre a Bíblia e anuncia Cristo em Pará de Minas.</p>
+          <p className="mt-5 leading-relaxed text-ink-inverse-muted">{name}. {about}</p>
           <SocialLinks info={info} tone="dark" className="mt-6" />
         </div>
 
@@ -148,7 +151,7 @@ export async function Footer() {
       </Container>
       <div className="border-t border-line-inverse">
         <Container className="flex flex-col gap-2 py-6 text-sm text-ink-inverse-muted sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} {CHURCH_LEGAL_NAME} · CNPJ {CHURCH_CNPJ}</p>
+          <p>© {new Date().getFullYear()} {name} · CNPJ {cnpj}</p>
           <Link href="/privacy" className="hover:text-ink-inverse">Política de privacidade</Link>
         </Container>
       </div>

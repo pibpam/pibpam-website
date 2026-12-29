@@ -5,6 +5,8 @@ export const CHURCH_LEGAL_NAME = "Primeira Igreja Batista em Pará de Minas";
 /** CNPJ da igreja, exibido no rodapé. */
 export const CHURCH_CNPJ = "20.915.617/0001-44";
 export const FOUNDED_YEAR = 1981;
+/** Frase do rodapé, depois do nome da igreja. */
+export const FOOTER_TEXT = "Uma igreja batista que abre a Bíblia e anuncia Cristo em Pará de Minas.";
 export const SITE_DESCRIPTION =
   "Primeira Igreja Batista em Pará de Minas – MG. Cultos com exposição bíblica aos domingos e quartas, Escola Bíblica Dominical, transmissões ao vivo e agenda da igreja.";
 
