@@ -21,9 +21,13 @@ export const metadata = buildMetadata({
   path: "/links",
 });
 
-function Group({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+/**
+ * `delay` anima a entrada ao abrir a página: o ScrollReveal só cobre o que está abaixo da dobra,
+ * e em cada tela um número diferente de blocos já nasce visível.
+ */
+function Group({ id, title, delay, children }: { id: string; title: string; delay: number; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="mt-10">
+    <section aria-labelledby={id} className="mt-10 animate-rise" style={{ animationDelay: `${delay}ms` }}>
       <ScrollReveal className="mb-3">
         <h2 id={id} className="text-lg font-extrabold tracking-tight">{title}</h2>
       </ScrollReveal>
@@ -77,7 +81,7 @@ export default async function LinksPage() {
 
         <LinksLive />
 
-        <Group id="pastor" title={PASTOR.title}>
+        <Group id="pastor" title={PASTOR.title} delay={100}>
           <ul className="grid grid-cols-2 gap-3">
             {PASTOR_OPTIONS.map((option, index) => {
               const Icon = PASTOR_ICONS[option.slug];
@@ -97,7 +101,7 @@ export default async function LinksPage() {
         </Group>
 
         {(info?.youTubeUrl || info?.instagramUrl) && (
-          <Group id="acompanhe" title="Acompanhe">
+          <Group id="acompanhe" title="Acompanhe" delay={500}>
             {info.youTubeUrl && (
               <LinkRow
                 href={info.youTubeUrl}
@@ -117,7 +121,7 @@ export default async function LinksPage() {
           </Group>
         )}
 
-        <Group id="visite" title="Visite a gente">
+        <Group id="visite" title="Visite a gente" delay={620}>
           <LinkRow href={mapsUrl(address)} icon={<MapPin aria-hidden className="size-5" />} label="Como chegar" detail={address} />
           {info?.church_schedules?.length ? (
             <ScrollReveal>
@@ -126,7 +130,7 @@ export default async function LinksPage() {
           ) : null}
         </Group>
 
-        <Group id="contatos" title="Contatos">
+        <Group id="contatos" title="Contatos" delay={740}>
           {info?.whatsAppNumber && (
             <LinkRow
               href={whatsappUrl(info.whatsAppNumber)}
@@ -139,7 +143,7 @@ export default async function LinksPage() {
           <LinkRow href={`mailto:${email}`} icon={<Mail aria-hidden className="size-5" />} label="E-mail" detail={email} />
         </Group>
 
-        <Group id="app" title="Baixe o app">
+        <Group id="app" title="Baixe o app" delay={860}>
           <LinkRow href={APP_LINKS.ios} icon={<FaApple aria-hidden className="size-5" />} label="iPhone" detail="Baixar na App Store" />
           <LinkRow href={APP_LINKS.android} icon={<FaGooglePlay aria-hidden className="size-5" />} label="Android" detail="Baixar no Google Play" />
         </Group>
