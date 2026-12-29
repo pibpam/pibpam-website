@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Play } from "lucide-react";
 import { youtubeThumb } from "@/lib/format";
 
@@ -16,9 +16,19 @@ interface YouTubeEmbedProps {
 /**
  * Fachada leve: mostra só a imagem até o clique e então carrega o iframe do
  * YouTube (youtube-nocookie). Evita ~1 MB de JS do player no carregamento.
+ *
+ * Com `cacheComponents`, sair da página não a desmonta: o Next só a esconde
+ * num <Activity>, e o iframe seguiria tocando. Por isso o player é removido
+ * ao esconder (volta para a capa; com `autoload`, recarrega ao reaparecer).
  */
 export function YouTubeEmbed({ videoId, title, poster, autoload = false }: YouTubeEmbedProps) {
   const [active, setActive] = useState(autoload);
+
+  useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- religa o player quando a página reaparece
+    if (autoload) setActive(true);
+    return () => setActive(false);
+  }, [autoload]);
 
   return (
     <div className="relative aspect-video overflow-hidden rounded-md bg-pine">
