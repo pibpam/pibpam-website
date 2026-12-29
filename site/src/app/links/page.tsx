@@ -16,7 +16,6 @@ import { ScrollReveal } from "@/components/links/ScrollReveal";
 import { PASTOR_ICONS } from "@/components/pastor/PastorParts";
 
 export const metadata = buildMetadata({
-  title: "Links",
   description: `Fale com o pastor, veja o endereço e os contatos, acompanhe no YouTube e no Instagram e baixe o app da ${CHURCH_LEGAL_NAME}.`,
   path: "/links",
 });
