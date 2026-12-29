@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { Footer } from "@/components/layout/Footer";
 import { LiveBar } from "@/components/live/LiveBar";
 import { LiveProvider } from "@/components/live/LiveProvider";
@@ -74,12 +75,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pt-BR" data-scroll-behavior="smooth" className={`${jakarta.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">
         <LiveProvider>
-          <LiveBar />
-          <Header />
+          <SiteChrome>
+            <LiveBar />
+            <Header />
+          </SiteChrome>
           <main id="conteudo" className="flex-1">
             {children}
           </main>
-          <Footer />
+          <SiteChrome>
+            <Footer />
+          </SiteChrome>
         </LiveProvider>
         <StructuredData />
         {ANALYTICS && <Analytics />}
