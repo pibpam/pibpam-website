@@ -6,9 +6,17 @@ import { Backdrop } from "@/components/ambient/Backdrop";
 import { CHURCH_LEGAL_NAME } from "@/lib/site";
 
 /**
- * Camadas, de baixo para cima: foto da igreja → véu escuro na cor da marca
+ * Camadas, de baixo para cima: fotos da igreja (alternando sozinhas) → véu escuro na cor da marca
  * (legibilidade) → degradê animado (WebGL) → header e conteúdo.
  */
+const SLIDES = [
+  { src: "/hero/igreja.jpg", alt: "Culto no templo da PIB Pará de Minas, com a equipe de louvor à frente", position: "47% 40%" },
+  { src: "/hero/juventude.jpg", alt: "Jovens da PIB Pará de Minas reunidos no templo na Energy Conf", position: "50% 50%" },
+  { src: "/hero/batismo.jpg", alt: "Pastor desce um jovem às águas no batismo", position: "20% 50%" },
+  { src: "/hero/pastor.jpg", alt: "Pastor da PIB Pará de Minas pregando no púlpito", position: "25% 30%" },
+  { src: "/hero/louvor.jpg", alt: "Membros da PIB Pará de Minas de pé, em oração durante o culto", position: "55% 50%" },
+];
+
 export function Hero({ schedules }: { schedules: IChurchSchedule[] }) {
   return (
     // -mt-18 / pt-18: a seção sobe para trás do header transparente.
@@ -16,12 +24,7 @@ export function Hero({ schedules }: { schedules: IChurchSchedule[] }) {
       aria-labelledby="hero-title"
       className="relative isolate -mt-18 flex min-h-[100svh] flex-col justify-end overflow-hidden bg-pine pt-18 text-ink-inverse lg:min-h-[92svh]"
     >
-      <Backdrop
-        image="/hero.jpg"
-        imageAlt="Membros da PIB Pará de Minas reunidos no templo, sorrindo e com as mãos levantadas"
-        position="50% 45%"
-        priority
-      />
+      <Backdrop slides={SLIDES} priority />
 
       <Container className="relative grid gap-12 pt-16 pb-16 lg:grid-cols-[1fr_22rem] lg:gap-20 lg:pb-24">
         <div className="max-w-3xl self-end">
