@@ -28,6 +28,7 @@ import MediaCard from "./MediaCard";
 import ReadingCard from "./ReadingCard";
 import NextEventCard from "./NextEventCard";
 import BirthdayCard from "./BirthdayCard";
+import RetreatBanner from "./RetreatBanner";
 import * as S from "./styles";
 
 const CHURCH_ABOUT_URL = "https://pibpam.org/sobre";
@@ -85,6 +86,8 @@ const Home: FC<IHomeProps> = ({
             <h1>Bem-vindo!</h1>
             <p>Primeira Igreja Batista em Pará de Minas</p>
           </S.Welcome>
+
+          <RetreatBanner onOpen={openLink} />
 
           <S.Grid>
             {live && (
