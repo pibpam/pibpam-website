@@ -26,6 +26,12 @@ export interface PastorOption {
   modes?: { type: "gabinete" | "meet" | "ligacao"; title: string; text: string }[];
   topics?: { title: string; text: string }[];
   steps?: string[];
+  /** Aviso de urgência, mostrado antes dos tópicos. */
+  urgent?: { title: string; phone: { label: string; href: string }; cvv: { label: string; href: string } };
+  /** Aviso em destaque logo acima do botão. */
+  notice?: { title: string; text: string };
+  /** Ajuda curta logo abaixo do botão. */
+  help?: { title: string; text: string };
   cta: { label: string; url: string };
   note?: string;
   /** A agenda do Google pode abrir em inglês: tradução dos campos. */
@@ -48,9 +54,22 @@ export const PASTOR_OPTIONS: PastorOption[] = [
     topics: [
       {
         title: "Conte o motivo",
-        text: "Ao marcar, escreva em poucas palavras o assunto. Isso me ajuda a me preparar e a orar por você antes do nosso encontro. Os detalhes ficam para a conversa.",
+        text: "Ao marcar, escreva um pequeno texto sobre o que se trata o atendimento. O que você escrever será tratado com sigilo pelo pastor.",
       },
     ],
+    urgent: {
+      title: "É urgente?",
+      phone: { label: "(35) 99277-2112", href: "tel:+5535992772112" },
+      cvv: { label: "188", href: "tel:188" },
+    },
+    notice: {
+      title: "Mulheres, em atendimento individual:",
+      text: "o presencial é somente na quarta e na sexta, às 8h30. Nos demais horários, será por Google Meet ou ligação.",
+    },
+    help: {
+      title: "Tem dificuldade?",
+      text: "Peça a um familiar ou a alguém da igreja para marcar com você.",
+    },
     modes: [
       { type: "gabinete", title: "No gabinete", text: "Av. Presidente Vargas, 1840" },
       { type: "meet", title: "Google Meet", text: "Por vídeo, de onde estiver" },
@@ -72,7 +91,7 @@ export const PASTOR_OPTIONS: PastorOption[] = [
       ["Phone number", "Telefone"],
       ["Book", "Reservar"],
       ["8:30am", "08:30"],
-      ["9:00am", "09:00"],
+      ["10:00am", "10:00"],
       ["2:30pm", "14:30"],
       ["7:00pm", "19:00"],
     ],

@@ -7,7 +7,7 @@ import { PASTOR, PASTOR_PATH } from "@/lib/pastor";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
-import { EnglishHelp, Facts, Modes, PASTOR_ICONS, Steps, Verse } from "@/components/pastor/PastorParts";
+import { EnglishHelp, Facts, Help, Modes, Notice, PASTOR_ICONS, Steps, Urgent, Verse } from "@/components/pastor/PastorParts";
 
 export const metadata = buildMetadata({ title: PASTOR.title, description: PASTOR.description, path: PASTOR_PATH });
 
@@ -69,6 +69,11 @@ export default async function FaleComOPastorPage() {
                   <Modes modes={option.modes} />
                 </div>
               )}
+              {option.urgent && (
+                <div className="mt-8">
+                  <Urgent urgent={option.urgent} />
+                </div>
+              )}
               {option.topics?.map((topic) => (
                 <div key={topic.title} className="mt-8">
                   <h3 className="text-xl font-extrabold tracking-tight">{topic.title}</h3>
@@ -89,9 +94,11 @@ export default async function FaleComOPastorPage() {
                 </>
               )}
               {option.note && <p className="leading-relaxed text-ink-muted">{option.note}</p>}
+              {option.notice && <Notice notice={option.notice} />}
               <ButtonLink href={option.cta.url} size="lg" className="w-full" icon={<ExternalLink aria-hidden className="size-4" />}>
                 {option.cta.label}
               </ButtonLink>
+              {option.help && <Help help={option.help} />}
               {option.englishHelp && <EnglishHelp fields={option.englishHelp} />}
             </div>
           </div>

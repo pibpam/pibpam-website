@@ -43,6 +43,44 @@ export function Modes({ modes }: { modes: NonNullable<PastorOption["modes"]> }) 
   );
 }
 
+export function Urgent({ urgent }: { urgent: NonNullable<PastorOption["urgent"]> }) {
+  return (
+    <div className="rounded-lg border border-line bg-brand-soft p-5">
+      <h3 className="m-0 text-xl font-extrabold tracking-tight">{urgent.title}</h3>
+      <p className="mt-2 mb-0 text-lg leading-relaxed">
+        Não espere pela agenda. Ligue ou mande mensagem para o pastor:{" "}
+        <a href={urgent.phone.href} className="font-bold whitespace-nowrap text-brand-strong underline">
+          {urgent.phone.label}
+        </a>
+        .
+      </p>
+      <p className="mt-3 mb-0 text-lg leading-relaxed">
+        Se você está pensando em tirar a própria vida, não espere pelo atendimento. Ligue para o CVV, telefone{" "}
+        <a href={urgent.cvv.href} className="font-bold text-brand-strong underline">
+          {urgent.cvv.label}
+        </a>
+        . É de graça e atende 24 horas, todos os dias.
+      </p>
+    </div>
+  );
+}
+
+export function Notice({ notice }: { notice: NonNullable<PastorOption["notice"]> }) {
+  return (
+    <p className="m-0 rounded-lg bg-brand-soft p-4 leading-relaxed">
+      <strong>{notice.title}</strong> {notice.text}
+    </p>
+  );
+}
+
+export function Help({ help }: { help: NonNullable<PastorOption["help"]> }) {
+  return (
+    <p className="m-0 leading-relaxed text-ink-muted">
+      <strong className="text-ink">{help.title}</strong> {help.text}
+    </p>
+  );
+}
+
 export function Verse({ verse }: { verse: PastorOption["verse"] }) {
   return (
     <figure className="m-0 border-l-4 border-accent pl-5">

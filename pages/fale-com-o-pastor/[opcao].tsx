@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { PASTOR_OPTIONS, PASTOR_PATH, PastorOption } from "@/lib/pastor";
 import { getPastorOptions } from "@/lib/church-links";
 import { Api } from "../../services/api";
-import { EnglishHelp, Facts, Modes, Steps, Verse } from "@/components/pastor/PastorParts";
+import { EnglishHelp, Facts, Help, Modes, Notice, Steps, Urgent, Verse } from "@/components/pastor/PastorParts";
 import Website from "../../layout/container/Website";
 import AppHeader from "../../components/AppHeader";
 import AppButton from "../../components/AppButton";
@@ -52,6 +52,12 @@ const PastorOptionPage: NextPage<IPastorOptionPage> = ({ option }) => {
             <Verse verse={option.verse} />
           </Reveal>
 
+          {option.urgent && (
+            <Reveal index={2} className="mt-7">
+              <Urgent urgent={option.urgent} />
+            </Reveal>
+          )}
+
           {option.topics?.map((topic) => (
             <div key={topic.title} className="mt-7">
               <h3 className="m-0 text-lg font-extrabold">{topic.title}</h3>
@@ -63,6 +69,16 @@ const PastorOptionPage: NextPage<IPastorOptionPage> = ({ option }) => {
             <div className="mt-7 rounded-lg border border-line bg-paper p-5">
               <h3 className="mt-0 mb-4 text-lg font-extrabold">Como marcar</h3>
               <Steps steps={option.steps} />
+              {option.notice && (
+                <div className="mt-4">
+                  <Notice notice={option.notice} />
+                </div>
+              )}
+              {option.help && (
+                <div className="mt-4">
+                  <Help help={option.help} />
+                </div>
+              )}
               {option.englishHelp && (
                 <div className="mt-4">
                   <EnglishHelp fields={option.englishHelp} />
